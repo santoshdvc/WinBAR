@@ -1,4 +1,4 @@
-package com.winbar.m31;
+package com.winbar.app;
 
 import android.content.Context;
 import android.graphics.Bitmap;
@@ -483,7 +483,7 @@ final class DisplayView extends View {
                 new float[]{0f, 0.42f, 0.46f, 0.74f, 1f}, Shader.TileMode.CLAMP));
         canvas.drawText("WinBAR", wordX, wordY, paint);
         paint.setShader(null);
-        drawText(canvas, "M31 STRIP DISPLAY", mx + ms + 24 * u, cy + 122 * u, 25 * u, Ui.FAINT, Ui.medium(), 0.15f);
+        drawText(canvas, "ANDROID STRIP DISPLAY", mx + ms + 24 * u, cy + 122 * u, 25 * u, Ui.FAINT, Ui.medium(), 0.15f);
 
         paint.setColor(0xFF223252);
         canvas.drawRect(cx + 48 * u, cy + 162 * u, cx + cw - 48 * u, cy + 162 * u + Math.max(1.5f, 2 * u), paint);

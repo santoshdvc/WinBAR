@@ -291,7 +291,7 @@ def _cc_ctx(**overrides):
         version="1.0.0",
         stats=stats,
         cpu_history=[10, 20, 30],
-        clients=[dict(id=1, name="Galaxy M31", width=2257, height=1080, link="Wi-Fi", frames_sent=10)],
+        clients=[dict(id=1, name="Android phone", width=2257, height=1080, link="Wi-Fi", frames_sent=10)],
         config=sanitize(Config(pin="4821")),
         weather=weather,
         media=media,

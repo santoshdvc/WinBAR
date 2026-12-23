@@ -1,18 +1,18 @@
-# WinBAR — turn a Galaxy M31 into a live strip display
+# WinBAR ? turn an Android phone into a live strip display
 
 <p align="center">
   <img src="docs/branding/winbar-banner.png" alt="WinBAR — phone strip display logo" width="760">
 </p>
 
-WinBAR is a two-part app that turns a Samsung Galaxy M31 (or any Android phone) lying in landscape into a stretched bar / long-strip secondary display under your monitor.
+WinBAR is a two-part app that turns an Android phone or tablet lying in landscape into a stretched bar / long-strip secondary display under your monitor.
 
 - **WinBAR host (PC)** renders a wide dashboard at the phone's native landscape aspect, streams it as live JPEG frames, and controls everything from a custom Tkinter GUI.
-- **WinBAR M31 (Android)** is a tiny plain-Java app (≈80 KB APK, zero libraries) that shows the stream edge-to-edge, remembers your PC, and can forward touches back to the Windows desktop.
+- **WinBAR Android app** is a tiny plain-Java app (≈80 KB APK, zero libraries) that shows the stream edge-to-edge, remembers your PC, and can forward touches back to the Windows desktop.
 - They talk over **Wi-Fi** (direct LAN WebSocket + UDP discovery) or **USB** (`adb reverse`, no Wi-Fi needed).
 
 ![WinBAR host on Windows with a live display connected](docs/screenshots/pc-host.png)
 
-> The host and phone screenshots in this README were captured with the WinBAR build running against the Android 16 emulator (`sdk_gphone64_x86_64`, 2400×1080) over the LAN WebSocket: the host renders 1600×720 frames for that device. On a real Galaxy M31 the camera cutout leaves 2257×1080 of usable width, so the host renders 1600×766 frames instead; the app UI and stream are the same.
+> The host and phone screenshots in this README were captured with the WinBAR build running against the Android 16 emulator (`sdk_gphone64_x86_64`, 2400?1080) over the LAN WebSocket: the host renders 1600?720 frames for that device. On a phone with a camera cutout the usable width is smaller (for example 2257?1080), so the host renders 1600?766 frames instead; the app UI and stream are the same.
 
 ---
 
@@ -26,16 +26,16 @@ WinBAR is a two-part app that turns a Samsung Galaxy M31 (or any Android phone) 
 | ![Desktop Strip](docs/screenshots/scene-desktop-strip.png) | ![Whole Desktop](docs/screenshots/scene-whole-desktop.png) |
 | Live crop of a band of your primary desktop matching the phone's aspect ratio, with Pan horizontally / Pan vertically sliders. | Live capture of the whole primary desktop, stretched to fill the strip. |
 
-The output resolution follows the **phone's reported landscape aspect**. The M31 reports its actual usable content size (2257×1080, inset by the camera cutout on the left), so frames are rendered at about 1600×766; a 2400×1080 phone gets 1600×720. Frame rate (4–24 fps) and JPEG quality (45–95) are adjustable live.
+The output resolution follows the **phone's reported landscape aspect**. A phone that reports 2257?1080 of usable content (camera cutout on the left) gets frames at about 1600?766; a 2400?1080 phone gets 1600?720. Frame rate (4?24 fps) and JPEG quality (45?95) are adjustable live.
 
 ---
 
 ## What you need
 
 - **PC:** Windows 10/11. Either run the ready-made **`dist\WinBAR.exe`** (no Python needed — single file, runs in the system tray) or run from source with Python 3.10+ (tested on 3.12) with Tkinter, using the packages in `pc/requirements.txt` (`fastapi`, `uvicorn`, `pillow`); `Start WinBAR.bat` installs them automatically if missing. Windows is required for touch passthrough, desktop capture, the system tray, and the Win32 CPU / memory / battery telemetry.
-- **Phone:** Galaxy M31 (or any Android 8.0+ phone) on the same Wi-Fi network, or connected by USB with USB debugging enabled.
+- **Phone:** any Android 8.0+ phone or tablet on the same Wi-Fi network, or connected by USB with USB debugging enabled.
 - **Optional:** Android platform-tools (`adb`) on `PATH`, or under `ANDROID_HOME` / `ANDROID_SDK_ROOT` / `%LOCALAPPDATA%\Android\Sdk`, for one-click USB linking from the PC app.
-- **Ready-made builds:** [`dist\WinBAR.exe`](dist/WinBAR.exe) (Windows host) and [`dist/WinBAR-M31-debug.apk`](dist/WinBAR-M31-debug.apk) (Android app).
+- **Ready-made builds:** [`dist\WinBAR.exe`](dist/WinBAR.exe) (Windows host) and [`dist/WinBAR-debug.apk`](dist/WinBAR-debug.apk) (Android app).
 
 ---
 
@@ -59,7 +59,7 @@ If Windows Firewall asks, allow Python (or WinBAR.exe) on your network (needed f
 
 The host keeps running and streaming while it is tucked away in the tray:
 
-- **Minimise** the window or click its **X** — the window disappears and a one-time notification says WinBAR is still running. Your M31 keeps receiving frames.
+- **Minimise** the window or click its **X** — the window disappears and a one-time notification says WinBAR is still running. Your phone keeps receiving frames.
 - **Left-click the tray icon** (or right-click → **Open WinBAR**) to bring the window back.
 - **Right-click → Quit WinBAR** to really exit. (If the tray icon is ever unavailable, the X button closes the app as usual.)
 - Because the host runs as a single instance, starting `WinBAR.exe` again while it is in the tray shows a message that port 8765 is already in use — check the tray instead.
@@ -70,16 +70,16 @@ The host keeps running and streaming while it is tucked away in the tray:
 With USB debugging on and the phone plugged in:
 
 ```powershell
-adb install -r dist\WinBAR-M31-debug.apk
+adb install -r dist\WinBAR-debug.apk
 ```
 
-Or copy `dist\WinBAR-M31-debug.apk` to the phone (e.g. via USB storage or a file transfer) and open it on the device, allowing "install unknown apps" for the file manager. The launcher icon is called **WinBAR**.
+Or copy `dist\WinBAR-debug.apk` to the phone (e.g. via USB storage or a file transfer) and open it on the device, allowing "install unknown apps" for the file manager. The launcher icon is called **WinBAR**.
 
 ### 3. Connect
 
 #### Over Wi-Fi
 
-1. Put the M31 on the **same Wi-Fi network** as the PC (a phone hotspot with the PC joined also works).
+1. Put the phone on the **same Wi-Fi network** as the PC (a phone hotspot with the PC joined also works).
 2. Open WinBAR on the phone. It starts in landscape and scans for the PC.
    - If the PC is found, it appears under **FOUND** and its address is filled in automatically.
    - Otherwise type the **PC address** shown in the PC app (e.g. `192.168.1.24`), keep port `8765`, and enter the **4-digit pairing code**.
@@ -87,8 +87,8 @@ Or copy `dist\WinBAR-M31-debug.apk` to the phone (e.g. via USB storage or a file
 
 #### Over USB (no Wi-Fi needed)
 
-1. On the M31 enable **Developer options → USB debugging**, plug it into the PC and accept the RSA prompt.
-2. In the PC app's **Connect your M31** card, click **Link over USB**. This runs `adb reverse tcp:8765 tcp:8765` and opens WinBAR on the phone. The log shows *USB link active on port 8765*.
+1. On the phone enable **Developer options ? USB debugging**, plug it into the PC and accept the RSA prompt.
+2. In the PC app's **Connect your phone** card, click **Link over USB**. This runs `adb reverse tcp:8765 tcp:8765` and opens WinBAR on the phone. The log shows *USB link active on port 8765*.
 3. On the phone the address is switched to `127.0.0.1:8765` and the pairing-code field is focused. Type the **4-digit pairing code** from the PC app and press the keyboard's ✓ (or tap **CONNECT**).
 
 > `adb reverse` does not survive unplugging the cable, rebooting the phone, or restarting adb. If the stream stops, click **Link over USB** again and reconnect (the app retries automatically once the port is back).
@@ -147,13 +147,13 @@ Turn on **Touch passthrough** in the PC app's *Touch & session* card. The phone 
 ## PC host reference
 
 - **Scenes:** click a card in the left sidebar. Scene-specific options appear below the cards (Command Center: **Weather place** + **Edit 6 app buttons…**; Media Wall: folder picker, Samples, Auto-scroll poster cards; Desktop scenes: Pan horizontally / Pan vertically).
-- **Stream to M31:** FPS and JPEG quality sliders, with the output resolution and aspect shown underneath.
+- **Stream to phone:** FPS and JPEG quality sliders, with the output resolution and aspect shown underneath.
 - **Live preview:** the exact frame being sent, refreshed live.
-- **Connect your M31:** Wi-Fi address with a **Copy** button, pairing code, ADB device status and **Link over USB**.
+- **Connect your phone:** Wi-Fi address with a **Copy** button, pairing code, ADB device status and **Link over USB**.
 - **Touch & session:** touch toggle, live client stats and a running event log.
 - **System tray:** the icon lives in the Windows notification area. Closing or minimising the window hides it while the server and stream keep running; left-click reopens it, right-click offers **Open WinBAR** / **Quit WinBAR**. A single-instance check refuses to start a second copy on the same port.
 - **Resource use:** a 60-second measurement of `WinBAR.exe` streaming the Command Center to a connected display (12 fps setting, ~10.6 fps delivered, 1600×720 frames) used **33.1 % of one CPU core (4.1 % of all 8 logical CPUs)** and **113.1 MB working set** (~74 MB private bytes) for the host process; **36.2 % of one core** and **211 MB working set** including its PowerShell media helper and short-lived `adb` / `nvidia-smi` helpers. With no phone connected it settles to **16.6 % of one core** and **110.5 MB**. Full numbers, methodology and ideas for lowering it are in [`docs/PROFILING.md`](docs/PROFILING.md).
-- **Multiple phones:** the host tracks each connected client separately and streams the same scene to every phone. The frame size follows the first connected phone's reported usable aspect (the M31's 2257×1080 content area gives 1600×766); the card is written for one M31.
+- **Multiple phones:** the host tracks each connected client separately and streams the same scene to every phone. The frame size follows the first connected phone's reported usable aspect (for example a 2257?1080 content area gives 1600?766); the card is written for one phone.
 
 ### Configuration file
 
@@ -202,7 +202,7 @@ Turn on **Touch passthrough** in the PC app's *Touch & session* card. The phone 
 
 The WinBAR name, icon and wordmark follow the brand sheet in [`docs/branding/winbar-brand-sheet.png`](docs/branding/winbar-brand-sheet.png):
 
-- **App icon** — a cyan → blue → purple gradient rounded tile holding the phone-and-bar glyph (Windows logo, clock, cloud, music note and signal bars). It is used for `dist\WinBAR.exe`, `dist\WinBAR-M31-debug.apk` and the Android adaptive icon.
+- **App icon** — a cyan → blue → purple gradient rounded tile holding the phone-and-bar glyph (Windows logo, clock, cloud, music note and signal bars). It is used for `dist\WinBAR.exe`, `dist\WinBAR-debug.apk` and the Android adaptive icon.
 - **Full logo** — the gradient glyph, a thin divider and the **WinBAR** wordmark (`Win` in white, `BAR` in the brand gradient), shown above and in [`docs/branding/winbar-banner.png`](docs/branding/winbar-banner.png).
 - **Tray icon** — a white outline phone-and-bar glyph on a transparent background for the Windows notification area.
 
@@ -218,7 +218,7 @@ WinBAR/
 ├─ WinBAR.spec               PyInstaller spec for the Windows executable
 ├─ dist/
 │  ├─ WinBAR.exe             Standalone Windows host (windowed, system tray)
-│  └─ WinBAR-M31-debug.apk   Installable Android build
+│  └─ WinBAR-debug.apk       Installable Android build
 ├─ pc/
 │  ├─ run_host.py               Entry point: python pc\run_host.py
 │  ├─ requirements.txt          fastapi, uvicorn, pillow
@@ -248,7 +248,7 @@ WinBAR/
 │  └─ version_info.txt          Windows version resource embedded in WinBAR.exe
 ├─ android/
 │  ├─ gradlew.bat, gradlew      Gradle 8.11.1 wrapper
-│  └─ app/src/main/java/com/winbar/m31/
+│  └─ app/src/main/java/com/winbar/app/
 │     ├─ MainActivity.java      Lifecycle, connect/reconnect, frame decode, hotspots, controls overlay
 │     ├─ SetupOverlay.java      Pairing + connected controls UI, all built in code
 │     ├─ DisplayView.java       Edge-to-edge frame painting, idle dashboard, touch & hotspot handling
@@ -282,7 +282,7 @@ cd android
 .\gradlew.bat assembleDebug
 ```
 
-The first build downloads Gradle 8.11.1 and the Android Gradle Plugin (8.7.3) plus its dependencies. The APK is written to `android\app\build\outputs\apk\debug\app-debug.apk`; copy it over `dist\WinBAR-M31-debug.apk` if you want to refresh the shipped build. `.\gradlew.bat assembleRelease` produces a debug-signed release build (the MVP ships as a debug-signed APK; add your own keystore in `app/build.gradle` for a store build).
+The first build downloads Gradle 8.11.1 and the Android Gradle Plugin (8.7.3) plus its dependencies. The APK is written to `android\app\build\outputs\apk\debug\app-debug.apk`; copy it over `dist\WinBAR-debug.apk` if you want to refresh the shipped build. `.\gradlew.bat assembleRelease` produces a debug-signed release build (the MVP ships as a debug-signed APK; add your own keystore in `app/build.gradle` for a store build).
 
 The Android client has **no third-party dependencies** — no AndroidX, no OkHttp, no layout XML. Everything is framework Java: a raw WebSocket client on `java.net.Socket`, UDP discovery on `DatagramSocket`, and views built in code.
 
@@ -324,17 +324,17 @@ The host test suite runs entirely offline (it uses a temporary `~/.winbar` and a
 
 Verified on Windows 11 with the **WinBAR** builds and an Android 16 emulator (`sdk_gphone64_x86_64`, 2400×1080) acting as the display, plus the host unit tests:
 
-- **APK build and install:** `android\gradlew.bat assembleDebug` (JDK 21, offline) builds `dist\WinBAR-M31-debug.apk` (≈80 KB); the APK installs and launches on the emulator as **WinBAR** with the new adaptive icon and pairing card.
+- **APK build and install:** `android\gradlew.bat assembleDebug` (JDK 21, offline) builds `dist\WinBAR-debug.apk` (≈80 KB); the APK installs and launches on the emulator as **WinBAR** with the new adaptive icon and pairing card.
 - **Streaming and scenes:** the app connects automatically using the saved host / port / pairing code, reports its 2400×1080 content size, and the host renders **1600×720** Command Center frames at 12 fps / JPEG 78 (about 10.6 fps actually delivered). The stream fills the screen edge to edge; a host scene change to **Media Wall** renders the poster strip, and the connected **controls card** opens by tapping the strip and closes with the system **Back** button. The four README phone screenshots and the PC host screenshot were recaptured from this build.
 - **Windows executable and tray:** `dist\WinBAR.exe` (33.5 MB, windowed PyInstaller build) answers `/health` ~3.2–4.3 s after launch, shows the WinBAR window icon and tray icon, and registers Windows Firewall allow rules for TCP 8765 / UDP 8766. With a display connected, closing the window with **X** hides it to the tray while frames keep flowing; the tray **Open WinBAR** command restores the window; the tray **Quit WinBAR** command exits cleanly with no leftover processes.
 - **CPU / memory profile:** four fresh 60-second runs of the final executable and the dev host (`docs/PROFILING.md`): connected and shown = **33.1 %** of one core / **113.1 MB** working set for the host process (36.2 % / 211 MB including helpers); hidden in tray = 35.5 % / 112.9 MB; no client connected = 16.6 % / 110.5 MB; the Python dev host uses 33.9 % and ~18 MB less RAM.
 - **Host unit tests:** 48 passed.
 
-Earlier development rounds verified the same app code (before the rebrand) end-to-end on a **real Samsung Galaxy M31** (SM-M315F, Android 12 / API 31) over Wi-Fi: 2257×1080 usable content size → 1600×766 frames, live Command Center hotspots and toasts, controls overlay, Wi-Fi UDP auto-discovery, and the tray behaviour. The Android emulator was also used earlier to check USB `adb reverse` + `127.0.0.1:8765`, the pairing form, **USB MODE**, **SCAN WI-FI**, keyboard-in-landscape scrolling, wrong pairing code → HTTP 403, touch passthrough mapping, **Link over USB** and the FPS slider.
+Earlier development rounds verified the same app code (before the rebrand) end-to-end on a **physical Android 12 phone** (2257?1080 usable content) over Wi-Fi: 1600?766 frames, live Command Center hotspots and toasts, controls overlay, Wi-Fi UDP auto-discovery, and the tray behaviour. The Android emulator was also used earlier to check USB `adb reverse` + `127.0.0.1:8765`, the pairing form, **USB MODE**, **SCAN WI-FI**, keyboard-in-landscape scrolling, wrong pairing code ? HTTP 403, touch passthrough mapping, **Link over USB** and the FPS slider.
 
 Not verified in this round:
 
-- **The physical Galaxy M31 with the WinBAR-branded build.** The phone was offline during this session, so the new package (`com.winbar.m31`) was not installed on it; the M31-specific size, hot-spot tap and Wi-Fi discovery checks above were done before the rebrand with otherwise unchanged streaming and input code.
+- **A physical phone with the WinBAR-branded build.** No physical phone was available during this session, so the new package (`com.winbar.app`) was not installed on one; the physical-device size, hot-spot tap and Wi-Fi discovery checks above were done before the rebrand with otherwise unchanged streaming and input code.
 - **Live media metadata.** No media session was active while testing, so the "Now playing" card was only seen idle (the GSMTC poller and media-key injection are unit-tested).
 - **Hotspot and Copilot button taps from a phone in this round.** The hotspot rectangles, button ids, `tap` forwarding and Copilot helpers are covered by unit tests; tapping Command Center controls (including Ask Copilot / New chat) was last exercised on the physical phone before the rebrand. In this round a non-hotspot tap on the emulator opened the controls card.
 - **Touch passthrough in this round.** Coordinate mapping and `SendInput` replay are unit-tested; passthrough was verified on the emulator before the rebrand and was not re-run here.

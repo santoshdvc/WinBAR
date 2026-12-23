@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 IS_WINDOWS = sys.platform == "win32"
-APP_ACTIVITY = "com.winbar.m31/.MainActivity"
+APP_ACTIVITY = "com.winbar.app/.MainActivity"
 
 
 @dataclass(frozen=True)
@@ -120,14 +120,14 @@ class AdbManager:
             if any(d.state == "unauthorized" for d in devices):
                 return (
                     False,
-                    "Phone found but not authorized. Unlock the M31 and tap Allow on the USB debugging prompt.",
+                    "Phone found but not authorized. Unlock the phone and tap Allow on the USB debugging prompt.",
                     devices,
                 )
             if any(d.state == "offline" for d in devices):
                 return False, "Phone is offline. Reconnect the USB cable and try again.", devices
             return (
                 False,
-                "No USB device found. Connect the M31, enable USB debugging and accept the RSA prompt.",
+                "No USB device found. Connect an Android phone, enable USB debugging and accept the RSA prompt.",
                 devices,
             )
         success_labels: list[str] = []

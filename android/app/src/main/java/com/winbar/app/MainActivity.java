@@ -1,4 +1,4 @@
-package com.winbar.m31;
+package com.winbar.app;
 
 import android.app.Activity;
 import android.content.Context;
@@ -43,7 +43,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 
 /**
- * WinBAR for Galaxy M31 — full-screen landscape display client.
+ * WinBAR for Android — full-screen landscape display client.
  *
  * Connects to the WinBAR PC host over Wi-Fi (LAN WebSocket + UDP discovery)
  * or USB (adb reverse to 127.0.0.1), then paints incoming JPEG frames edge to
@@ -105,9 +105,9 @@ public final class MainActivity extends Activity {
         requestWindowFeature(Window.FEATURE_NO_TITLE);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            // Draw edge to edge behind the camera cutout (Infinity-U notch on the
-            // M31's left edge in landscape). SHORT_EDGES still inset the window by
-            // the notch depth, which squeezed the frame horizontally.
+            // Draw edge to edge behind the camera cutout (for example a notch or
+            // punch-hole on the left edge in landscape). SHORT_EDGES still insets
+            // the window by the cutout, which would squeeze the frame.
             WindowManager.LayoutParams lp = getWindow().getAttributes();
             lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
             getWindow().setAttributes(lp);
@@ -945,9 +945,6 @@ public final class MainActivity extends Activity {
 
     private static String friendlyDeviceName() {
         String model = Build.MODEL == null ? "Android phone" : Build.MODEL.trim();
-        if (model.toUpperCase(Locale.US).contains("M315")) {
-            return "Galaxy M31";
-        }
         return model.isEmpty() ? "Android phone" : model;
     }
 

@@ -107,7 +107,7 @@ def test_stream_hello_and_touch_mode(host_server):
     hub, port, _discovery, events = host_server
 
     async def scenario():
-        url = ws_url(port, pin="4821", name="Galaxy%20M31", w=2340, h=1080)
+        url = ws_url(port, pin="4821", name="Android%20Phone", w=2340, h=1080)
         async with websockets.connect(url) as ws:
             welcome = json.loads(await asyncio.wait_for(ws.recv(), 3))
             assert welcome["type"] == "welcome"
@@ -121,18 +121,18 @@ def test_stream_hello_and_touch_mode(host_server):
 
             clients = hub.snapshot()
             assert len(clients) == 1
-            assert clients[0]["name"] == "Galaxy M31"
+            assert clients[0]["name"] == "Android Phone"
             assert clients[0]["width"] == 2340 and clients[0]["height"] == 1080
             assert clients[0]["link"] == "USB"  # loopback connection in tests
 
             # hello renames the client and reports Android details
-            await ws.send(json.dumps({"type": "hello", "device": "SM-M315F", "android": "13", "app": "1.0.0"}))
+            await ws.send(json.dumps({"type": "hello", "device": "Pixel 7", "android": "13", "app": "1.0.0"}))
             for _ in range(40):
-                if hub.snapshot()[0]["name"] == "SM-M315F":
+                if hub.snapshot()[0]["name"] == "Pixel 7":
                     break
                 await asyncio.sleep(0.03)
             client = hub.snapshot()[0]
-            assert client["name"] == "SM-M315F"
+            assert client["name"] == "Pixel 7"
             assert client["android"] == "13"
             assert client["app_version"] == "1.0.0"
 
@@ -214,7 +214,7 @@ def test_hotspots_broadcast_only_on_change(host_server):
     ]
 
     async def scenario():
-        async with websockets.connect(ws_url(port, pin="4821", name="M31")) as ws:
+        async with websockets.connect(ws_url(port, pin="4821", name="Phone-A")) as ws:
             assert json.loads(await ws.recv())["type"] == "welcome"
             assert json.loads(await ws.recv())["type"] == "touch_mode"
             assert json.loads(await ws.recv()) == {"type": "hotspots", "items": []}
@@ -234,7 +234,7 @@ def test_hotspots_broadcast_only_on_change(host_server):
             assert [i["id"] for i in msg["items"]] == ["app:0"]
 
             # late joiners get the current hotspots right after touch_mode
-            async with websockets.connect(ws_url(port, pin="4821", name="M31-2")) as ws2:
+            async with websockets.connect(ws_url(port, pin="4821", name="Phone-B")) as ws2:
                 assert json.loads(await ws2.recv())["type"] == "welcome"
                 assert json.loads(await ws2.recv())["type"] == "touch_mode"
                 late = json.loads(await ws2.recv())
@@ -248,7 +248,7 @@ def test_tap_events_forwarded_even_with_touch_off(host_server):
     hub, port, _discovery, events = host_server
 
     async def scenario():
-        async with websockets.connect(ws_url(port, pin="4821", name="M31")) as ws:
+        async with websockets.connect(ws_url(port, pin="4821", name="Phone-A")) as ws:
             for _ in range(3):
                 await asyncio.wait_for(ws.recv(), 2)
 

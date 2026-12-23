@@ -30,7 +30,7 @@ HISTORY = [10, 20, 30, 42, 38, 50, 60, 48, 36, 44, 58, 64, 52, 40, 34, 46]
 
 
 def make_ctx(width=1600, height=738, **overrides):
-    clients = [dict(id=1, name="Galaxy M31", width=2340, height=1080, link="Wi-Fi", frames_sent=1240)]
+    clients = [dict(id=1, name="Android phone", width=2340, height=1080, link="Wi-Fi", frames_sent=1240)]
     defaults = dict(
         width=width,
         height=height,

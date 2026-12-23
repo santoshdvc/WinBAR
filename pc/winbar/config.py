@@ -13,7 +13,7 @@ DISCOVERY_PORT = 8766
 DEFAULT_FPS = 12
 DEFAULT_QUALITY = 78
 DEFAULT_OUTPUT_WIDTH = 1600
-DEFAULT_ASPECT = 2340 / 1080  # Galaxy M31 in landscape
+DEFAULT_ASPECT = 2340 / 1080  # typical 19.5:9 Android phone in landscape
 
 SCENE_IDS = ("command", "media", "desktop_strip", "desktop_mirror")
 

@@ -21,7 +21,7 @@ VSVersionInfo(
           "040904B0",
           [
             StringStruct("CompanyName", "WinBAR"),
-            StringStruct("FileDescription", "WinBAR - M31 strip display host"),
+            StringStruct("FileDescription", "WinBAR - Android strip display host"),
             StringStruct("FileVersion", "1.0.0"),
             StringStruct("InternalName", "WinBAR"),
             StringStruct("OriginalFilename", "WinBAR.exe"),

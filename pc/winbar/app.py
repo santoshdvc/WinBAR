@@ -1,4 +1,4 @@
-"""WinBAR PC host: a Tkinter control room for streaming to the Galaxy M31."""
+"""WinBAR PC host: a Tkinter control room for streaming to an Android phone."""
 
 from __future__ import annotations
 
@@ -505,7 +505,7 @@ class WinBARApp:
         self._select_scene(self.cfg.scene, log=False, save=False)
         self._update_status()
         self._log(f"Host ready on port {self.cfg.port}  ·  Wi-Fi {self.lan_ip}:{self.cfg.port}")
-        self._log("Waiting for your M31 - open WinBAR on the phone to pair.")
+        self._log("Waiting for your phone - open WinBAR on the phone to pair.")
         if self.cfg.media_folder:
             pass
         self._init_tray()
@@ -569,7 +569,7 @@ class WinBARApp:
             self._tray_hint_shown = True
             self._tray.notify(
                 f"{APP_NAME} is still running",
-                "It keeps streaming to your M31. Click the tray icon to reopen it, or right-click it and choose Quit WinBAR.",
+                "It keeps streaming to your phone. Click the tray icon to reopen it, or right-click it and choose Quit WinBAR.",
             )
         self._log("Minimized to the system tray (click the tray icon to reopen)")
 
@@ -610,7 +610,7 @@ class WinBARApp:
         return ui, mono
 
     def _build_window(self) -> None:
-        self.root.title(f"{APP_NAME}  ·  M31 strip display host")
+        self.root.title(f"{APP_NAME}  ·  Android strip display host")
         self.root.configure(bg=BG)
         self.root.configure(highlightthickness=0)
         sw, sh = self.root.winfo_screenwidth(), self.root.winfo_screenheight()
@@ -687,7 +687,7 @@ class WinBARApp:
         wordmark.pack(anchor="w")
         tk.Label(wordmark, text="Win", bg=SIDEBAR, fg=TEXT, font=(self.ui_font, 18, "bold"), padx=0, bd=0).pack(side="left")
         tk.Label(wordmark, text="BAR", bg=SIDEBAR, fg="#3FC4FF", font=(self.ui_font, 18, "bold"), padx=0, bd=0).pack(side="left")
-        tk.Label(brand_text, text="M31 STRIP DISPLAY HOST", bg=SIDEBAR, fg=FAINT, font=(self.ui_font, 8, "bold")).pack(anchor="w")
+        tk.Label(brand_text, text="ANDROID STRIP DISPLAY HOST", bg=SIDEBAR, fg=FAINT, font=(self.ui_font, 8, "bold")).pack(anchor="w")
         tk.Label(brand, text=f"v{VERSION}", bg=SIDEBAR, fg=FAINT, font=(self.ui_font, 8)).pack(side="right", anchor="n", pady=(3, 0))
 
         tk.Frame(inner, bg=BORDER_SOFT, height=1).pack(fill="x", pady=(13, 10))
@@ -711,7 +711,7 @@ class WinBARApp:
         # stream settings
         stream_head = tk.Frame(inner, bg=SIDEBAR)
         stream_head.pack(fill="x", pady=(0, 4))
-        tk.Label(stream_head, text="STREAM TO M31", bg=SIDEBAR, fg=FAINT, font=(self.ui_font, 8, "bold")).pack(side="left")
+        tk.Label(stream_head, text="STREAM TO PHONE", bg=SIDEBAR, fg=FAINT, font=(self.ui_font, 8, "bold")).pack(side="left")
         tk.Label(stream_head, text="auto aspect", bg=SIDEBAR, fg=FAINT, font=(self.ui_font, 8)).pack(side="right")
 
         self.fps_value = self.cfg.fps
@@ -778,7 +778,7 @@ class WinBARApp:
         tk.Label(titles, text="Live preview", bg=BG, fg=TEXT, font=(self.ui_font, 20, "bold")).pack(anchor="w")
         self.preview_subtitle = tk.Label(
             titles,
-            text="This is exactly what your M31 is showing, edge to edge.",
+            text="This is exactly what your phone is showing, edge to edge.",
             bg=BG,
             fg=MUTED,
             font=(self.ui_font, 10),
@@ -817,7 +817,7 @@ class WinBARApp:
 
         head = tk.Frame(body, bg=CARD)
         head.pack(fill="x")
-        tk.Label(head, text="Connect your M31", bg=CARD, fg=TEXT, font=(self.ui_font, 12, "bold")).pack(side="left")
+        tk.Label(head, text="Connect your phone", bg=CARD, fg=TEXT, font=(self.ui_font, 12, "bold")).pack(side="left")
         tk.Label(head, text="two ways to link", bg=CARD, fg=FAINT, font=(self.ui_font, 8)).pack(side="right")
 
         cols = tk.Frame(body, bg=CARD)
@@ -863,7 +863,7 @@ class WinBARApp:
         self.link_btn.pack(fill="x")
         tk.Label(
             usb,
-            text="Runs adb reverse and opens the app. Needs USB debugging on the M31.",
+            text="Runs adb reverse and opens the app. Needs USB debugging on the phone.",
             bg=CARD,
             fg=FAINT,
             font=(self.ui_font, 8),
@@ -892,7 +892,7 @@ class WinBARApp:
         touch_text.pack(side="left", padx=(10, 0), fill="x", expand=True)
         touch_title = "Touch passthrough" if touch_supported() else "Touch passthrough (Windows only)"
         tk.Label(touch_text, text=touch_title, bg=CARD, fg=TEXT, font=(self.ui_font, 10, "bold"), anchor="w").pack(fill="x")
-        hint = "Tap and drag on the M31 to control the PC cursor. Two-finger tap on the phone reopens its controls."
+        hint = "Tap and drag on the phone to control the PC cursor. Two-finger tap on the phone reopens its controls."
         if not touch_supported():
             hint = "This build forwards touches only on Windows."
             self.touch_switch.configure(cursor="arrow")
@@ -982,7 +982,7 @@ class WinBARApp:
         else:
             tk.Label(
                 parent,
-                text="Mirrors your whole primary display, resized to the M31's wider aspect. Desktop Strip keeps natural proportions instead.",
+                text="Mirrors your whole primary display, resized to the phone's wider aspect. Desktop Strip keeps natural proportions instead.",
                 bg=SIDEBAR,
                 fg=MUTED,
                 font=(self.ui_font, 9),
@@ -1347,7 +1347,7 @@ class WinBARApp:
             self.adb_label.configure(text=f"{names} detected", fg=TEXT)
             self.adb_dot.itemconfigure(dot, fill=GREEN_HEX)
         elif any(d.state == "unauthorized" for d in devices):
-            self.adb_label.configure(text="M31 found — allow USB debugging on the phone", fg=AMBER_HEX)
+            self.adb_label.configure(text="Phone found — allow USB debugging on the phone", fg=AMBER_HEX)
             self.adb_dot.itemconfigure(dot, fill=AMBER_HEX)
         else:
             self.adb_label.configure(text="No USB device detected", fg=MUTED)
@@ -1514,11 +1514,11 @@ class WinBARApp:
             frames = int(c.get("frames_sent", 0))
             self.session_stats.configure(text=f"{c['name']}  ·  {c['link']}  ·  {frames:,} frames sent", fg=ACCENT)
         else:
-            self.status_pill.set("●  WAITING FOR M31", "#FFC46E", "#2B2415")
-            self.preview_subtitle.configure(text="This is exactly what your M31 will show, edge to edge.")
+            self.status_pill.set("●  WAITING FOR PHONE", "#FFC46E", "#2B2415")
+            self.preview_subtitle.configure(text="This is exactly what your phone will show, edge to edge.")
             self.session_stats.configure(text="No display connected yet", fg=FAINT)
         self.meta_label.configure(text=f"Output {out_w} × {out_h}  ·  {self.cfg.fps} fps  ·  JPEG {self.cfg.quality}")
-        self.output_label.configure(text=f"Output {out_w} × {out_h}  ·  {'live phone aspect' if count else 'M31 landscape 19.5:9'}")
+        self.output_label.configure(text=f"Output {out_w} × {out_h}  ·  {'live phone aspect' if count else 'phone landscape 19.5:9'}")
         self.touch_state_label.configure(text="ON" if self.cfg.touch_enabled else "OFF", fg=ACCENT if self.cfg.touch_enabled else FAINT)
 
     # -------------------------------------------------------------- rendering

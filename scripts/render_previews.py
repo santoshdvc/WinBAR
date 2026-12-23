@@ -154,7 +154,7 @@ def demo_desktop(width: int = 1920, height: int = 1080) -> Image.Image:
 
 
 def make_ctx(**overrides) -> RenderContext:
-    clients = [dict(id=1, name="Galaxy M31", width=2257, height=1080, link="Wi-Fi", frames_sent=1240)]
+    clients = [dict(id=1, name="Android phone", width=2257, height=1080, link="Wi-Fi", frames_sent=1240)]
     defaults = dict(
         width=WIDTH,
         height=HEIGHT,

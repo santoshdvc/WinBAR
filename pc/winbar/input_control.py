@@ -1,4 +1,4 @@
-"""Optional touch-passthrough: turns taps on the M31 into Windows mouse input."""
+"""Optional touch-passthrough: turns taps on the phone into Windows mouse input."""
 
 from __future__ import annotations
 

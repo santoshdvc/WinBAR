@@ -1,4 +1,4 @@
-package com.winbar.m31;
+package com.winbar.app;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
@@ -122,7 +122,7 @@ final class SetupOverlay extends FrameLayout {
         TextView appTitle = text("WinBAR", 20, Ui.TEXT, Ui.bold());
         appTitle.setIncludeFontPadding(false);
         titleBox.addView(appTitle);
-        TextView appTag = text("M31 STRIP DISPLAY", 9, Ui.FAINT, Ui.medium());
+        TextView appTag = text("ANDROID STRIP DISPLAY", 9, Ui.FAINT, Ui.medium());
         appTag.setLetterSpacing(0.16f);
         appTag.setIncludeFontPadding(false);
         LinearLayout.LayoutParams tagLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -251,7 +251,7 @@ final class SetupOverlay extends FrameLayout {
         chipScroll.addView(foundChips, new HorizontalScrollView.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         foundRow.addView(chipScroll, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
-        footnote = text("Wi-Fi: connect the M31 to the same network as the PC. USB: press Link over USB in the PC app, then tap USB MODE here. The 4-digit pairing code is shown in the PC app.", 11, Ui.FAINT, Ui.regular());
+        footnote = text("Wi-Fi: connect the phone to the same network as the PC. USB: press Link over USB in the PC app, then tap USB MODE here. The 4-digit pairing code is shown in the PC app.", 11, Ui.FAINT, Ui.regular());
         footnote.setLineSpacing(dp(1.5f), 1.08f);
         LinearLayout.LayoutParams footLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         footLp.topMargin = dp(7);
@@ -302,7 +302,7 @@ final class SetupOverlay extends FrameLayout {
         discLp.leftMargin = dp(10);
         connectedButtons.addView(disconnectBtn, discLp);
 
-        TextView hint = text("Tap the M31 screen anytime to reopen these controls. If touch passthrough is on, use a two-finger tap or the Back button.", 11, Ui.FAINT, Ui.regular());
+        TextView hint = text("Tap the phone screen anytime to reopen these controls. If touch passthrough is on, use a two-finger tap or the Back button.", 11, Ui.FAINT, Ui.regular());
         hint.setLineSpacing(dp(1.5f), 1.08f);
         LinearLayout.LayoutParams hintLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         hintLp.topMargin = dp(10);

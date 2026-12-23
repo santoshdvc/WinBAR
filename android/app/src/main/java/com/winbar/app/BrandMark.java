@@ -1,4 +1,4 @@
-package com.winbar.m31;
+package com.winbar.app;
 
 import android.graphics.Canvas;
 import android.graphics.LinearGradient;

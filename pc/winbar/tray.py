@@ -59,7 +59,7 @@ TPM_BOTTOMALIGN = 0x0020
 ID_SHOW = 1
 ID_QUIT = 2
 
-DEFAULT_TOOLTIP = "WinBAR — M31 strip display host"
+DEFAULT_TOOLTIP = "WinBAR — Android strip display host"
 
 
 def asset_path(*parts: str) -> Path:

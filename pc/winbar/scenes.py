@@ -1,6 +1,6 @@
 """Scene renderers for WinBAR.
 
-Every scene paints directly into the target device aspect ratio, so the M31
+Every scene paints directly into the target device aspect ratio, so the phone
 shows an edge-to-edge dashboard instead of a letterboxed desktop.
 """
 

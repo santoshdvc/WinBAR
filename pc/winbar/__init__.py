@@ -1,4 +1,4 @@
-"""WinBAR PC host - stream dashboards and desktop strips to your Galaxy M31."""
+"""WinBAR PC host - stream dashboards and desktop strips to your Android phone."""
 
 APP_NAME = "WinBAR"
 VERSION = "1.0.0"

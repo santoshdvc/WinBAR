@@ -1,7 +1,7 @@
 """Profile the real CPU and memory cost of the WinBAR PC host.
 
 The script launches a host (the built ``dist\\WinBAR.exe`` by default, or the
-dev host with ``--python``), waits for the M31 to connect and stream, then
+dev host with ``--python``), waits for the phone to connect and stream, then
 samples at ~50 Hz for a set duration and prints / stores the results.
 
 Unlike a plain "look at WinBAR.exe in Task Manager" reading, the sampler

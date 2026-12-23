@@ -1,4 +1,4 @@
-package com.winbar.m31;
+package com.winbar.app;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
@@ -113,7 +113,7 @@ final class WsClient {
                     + "Connection: Upgrade\r\n"
                     + "Sec-WebSocket-Key: " + key + "\r\n"
                     + "Sec-WebSocket-Version: 13\r\n"
-                    + "User-Agent: WinBAR-M31/" + MainActivity.APP_VERSION + "\r\n"
+                    + "User-Agent: WinBAR-Android/" + MainActivity.APP_VERSION + "\r\n"
                     + "\r\n";
             out.write(request.getBytes(StandardCharsets.US_ASCII));
             out.flush();

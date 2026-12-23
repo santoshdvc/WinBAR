@@ -4,7 +4,7 @@
 
 ## Headline numbers
 
-Each scenario was sampled for **60 seconds at 50 Hz** (~2,880 samples) after a 2.5 s warm-up, with the **Command Center** scene at the default 12 fps / JPEG 78 settings on a 2400×1080 client. The host rendered **1600×720** frames and delivered **10.6 fps** to the one connected client. A Galaxy M31 (2257×1080 usable width → 1600×766 frames) draws the same scene at the same settings; the frame size is ~6 % larger.
+Each scenario was sampled for **60 seconds at 50 Hz** (~2,880 samples) after a 2.5 s warm-up, with the **Command Center** scene at the default 12 fps / JPEG 78 settings on a 2400?1080 client. The host rendered **1600?720** frames and delivered **10.6 fps** to the one connected client. A phone with a camera cutout (2257?1080 usable width ? 1600?766 frames) draws the same scene at the same settings; the frame size is ~6 % larger.
 
 | Scenario | Host process CPU ¹ | Whole process tree CPU ² | Host working set (avg / peak) | Host private bytes (avg) | Whole tree working set (avg / max) | Stream |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -75,7 +75,7 @@ full machine: Windows 11 (build 26300), Intel Core i5-11300H @ 3.10 GHz (4 cores
 - **Network traffic was not measured.** Frames are JPEG-compressed 1600×720 images sent over the LAN to the client.
 - **The phone's own CPU / battery use is out of scope** — this report covers the PC host only.
 - **Only the Command Center scene was profiled.** Desktop Strip / Whole Desktop add desktop capture to the same pipeline; Media Wall depends on your poster images.
-- **Connected runs used the Android emulator, not the Galaxy M31.** The M31 was offline during this measurement session; the in-app profiling script, frame count and helper polling are independent of the client's identity.
+- **Connected runs used the Android 16 emulator.** No physical phone was connected during this measurement session; the in-app profiling script, frame count and helper polling are independent of the client's identity.
 - **Mix of CPU and memory is per process image**, so two `WinBAR.exe` processes cannot be separated in the by-image view; aggregate host process metrics are launcher + app together.
 
 ## If you want to lower the footprint
