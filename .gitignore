@@ -6,6 +6,9 @@ __pycache__/
 venv/
 build/
 
+# Built artifacts (rebuild with scripts\build_exe.py / gradlew.bat)
+dist/
+
 # Android / Gradle
 android/.gradle/
 android/build/
