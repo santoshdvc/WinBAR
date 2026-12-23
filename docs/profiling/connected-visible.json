@@ -1,0 +1,133 @@
+{
+  "generated_at": "2026-12-23T17:18:23+05:30",
+  "scenario": "connected-visible",
+  "target": "G:\\Android\\WinBAR\\dist\\WinBAR.exe",
+  "mode": "exe",
+  "isolated_profile": false,
+  "port": 8765,
+  "duration_s": 60.01,
+  "sample_interval_ms": 20,
+  "samples": 2877,
+  "startup": {
+    "launch_epoch": 1798026435.161674,
+    "health_ready_s": 3.24,
+    "client_connected_s": 3.56,
+    "first_frame_s": 3.66,
+    "hidden_in_tray": false,
+    "total_launch_to_sampling_end_s": 66.19
+  },
+  "machine": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.4",
+    "logical_cpus": 8,
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11300H @ 3.10GHz",
+    "ram_gb": 15.8
+  },
+  "cpu": {
+    "host_process": {
+      "mean_pct_one_core": 33.11,
+      "mean_pct_all_cpus": 4.138,
+      "median_pct_one_core": 32.51,
+      "p95_pct_one_core": 41.76,
+      "max_pct_one_core": 46.32,
+      "max_pct_all_cpus": 5.79,
+      "cpu_seconds": 19.859
+    },
+    "helper_processes": {
+      "mean_pct_one_core": 3.13,
+      "mean_pct_all_cpus": 0.391,
+      "median_pct_one_core": 3.07,
+      "p95_pct_one_core": 9.26,
+      "max_pct_one_core": 14.01,
+      "max_pct_all_cpus": 1.752,
+      "cpu_seconds": 1.875
+    },
+    "whole_tree": {
+      "mean_pct_one_core": 36.23,
+      "mean_pct_all_cpus": 4.529,
+      "median_pct_one_core": 35.82,
+      "p95_pct_one_core": 47.65,
+      "max_pct_one_core": 54.04,
+      "max_pct_all_cpus": 6.755,
+      "cpu_seconds": 21.734
+    },
+    "by_image": {
+      "winbar.exe": {
+        "cpu_seconds": 19.859,
+        "mean_pct_one_core": 33.1,
+        "processes_observed": 2,
+        "avg_working_set_mb": 113.05
+      },
+      "nvidia-smi.exe": {
+        "cpu_seconds": 0.859,
+        "mean_pct_one_core": 1.43,
+        "processes_observed": 21,
+        "avg_working_set_mb": 6.11
+      },
+      "conhost.exe": {
+        "cpu_seconds": 0.609,
+        "mean_pct_one_core": 1.02,
+        "processes_observed": 41,
+        "avg_working_set_mb": 8.87
+      },
+      "adb.exe": {
+        "cpu_seconds": 0.328,
+        "mean_pct_one_core": 0.55,
+        "processes_observed": 19,
+        "avg_working_set_mb": 0.08
+      },
+      "powershell.exe": {
+        "cpu_seconds": 0.078,
+        "mean_pct_one_core": 0.13,
+        "processes_observed": 1,
+        "avg_working_set_mb": 82.97
+      }
+    },
+    "system_busy_pct_during_run": 46.2
+  },
+  "memory_mb": {
+    "host_process": {
+      "working_set_avg_mb": 113.1,
+      "working_set_max_mb": 117.6,
+      "private_avg_mb": 73.8,
+      "private_max_mb": 77.9,
+      "lifetime_peak_working_set_mb": 133.3
+    },
+    "helper_processes": {
+      "working_set_avg_mb": 98.0,
+      "working_set_max_mb": 147.5,
+      "private_avg_mb": 68.0,
+      "private_max_mb": 90.5
+    },
+    "whole_tree": {
+      "working_set_avg_mb": 211.1,
+      "working_set_max_mb": 259.6,
+      "private_avg_mb": 141.8,
+      "private_max_mb": 166.2
+    }
+  },
+  "frames": {
+    "frames_published_during_sampling": 629,
+    "fps": 10.55,
+    "clients_at_end": 1,
+    "clients_at_start": 1,
+    "host_cpu_ms_per_frame": 31.57,
+    "tree_cpu_ms_per_frame": 34.55
+  },
+  "threads_host_avg": 20.7,
+  "threads_host_max": 25,
+  "handles_host_avg": 516.4,
+  "handles_host_max": 535,
+  "processes_observed": {
+    "adb.exe": 19,
+    "conhost.exe": 41,
+    "nvidia-smi.exe": 21,
+    "powershell.exe": 1,
+    "winbar.exe": 2
+  },
+  "lifetime_peak_working_set_mb_by_image": {
+    "conhost.exe": 7.3,
+    "powershell.exe": 86.5,
+    "winbar.exe": 133.3
+  }
+}

@@ -1,0 +1,2 @@
+# Only needed to rebuild the Windows executable (scripts/build_exe.py).
+pyinstaller>=6.10
